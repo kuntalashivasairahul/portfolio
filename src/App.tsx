@@ -105,24 +105,44 @@ function Header() {
 function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="mx-auto max-w-5xl px-6 pb-28 pt-20 md:px-10 md:pb-40 md:pt-36">
-        {/* One instance, laid out two ways: stacked above the copy on a phone, and on
-            desktop bled to the viewport edge so the photograph reads as the page's
-            ground rather than as an inset picture. The box is given the image's own
-            aspect so the points fill it instead of floating in empty bands. */}
+      <div className="mx-auto grid max-w-5xl gap-x-12 gap-y-14 px-6 pb-28 pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-10 lg:pb-36 lg:pt-28">
+        {/* Two columns only once there is room for two. Between the phone and 1024px
+            the text column was shrinking while the headline kept its desktop size, so
+            the sentence broke into two-word lines beside a half-empty portrait. Below
+            lg it stacks and the copy gets the full measure; the headline is fluid so it
+            tracks the column instead of stepping to 4rem the moment md hits. */}
         <PortraitField
           src={profile.portrait}
           alt={`Portrait of ${profile.name}`}
-          className="pointer-events-none mb-12 h-64 w-full md:absolute md:right-0 md:top-1/2 md:mb-0 md:h-auto md:w-[54%] md:-translate-y-1/2 md:aspect-[1024/820]"
+          className="pointer-events-none order-first mx-auto h-72 w-full max-w-md sm:h-80 lg:order-last lg:h-auto lg:max-w-none lg:aspect-[1024/820]"
         />
 
-        <div className="relative md:max-w-[54%]">
-          <h1 className="font-display text-[2.75rem] leading-[1.06] tracking-[-0.015em] md:text-[4rem]">
+        <div>
+          {/* Who and where, before the claim — the rule between them is the same
+              hairline the sections downpage use. Tracking tightens on a phone so the
+              pair stays on one line instead of stranding the rule at a line end. */}
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted sm:text-xs sm:tracking-[0.18em]">
+            <span>{profile.role}</span>
+            <span aria-hidden className="h-px w-8 bg-line" />
+            <span>{profile.location}</span>
+          </p>
+
+          {/* Capped in ch, not px: stacked, the headline would otherwise run the full
+              container while the summary below it stops at 52ch, leaving the block
+              ragged. The cap is wider than the lg column, so desktop is untouched. */}
+          <h1 className="mt-8 max-w-[22ch] font-display text-[clamp(2.25rem,5vw,4rem)] leading-[1.06] tracking-[-0.015em]">
             {profile.headline}
           </h1>
 
-          <p className="mt-10 max-w-[52ch] leading-[1.75] text-muted">{profile.summary}</p>
-          <p className="mt-5 max-w-[52ch] text-sm leading-relaxed text-muted">
+          <p className="mt-8 max-w-[52ch] leading-[1.75] text-muted">{profile.summary}</p>
+
+          {/* The one line a recruiter scans for, so it gets a live dot and a box
+              rather than sitting as a third grey paragraph. */}
+          <p className="mt-7 inline-flex max-w-[52ch] items-start gap-2.5 border border-line px-3.5 py-2 text-xs leading-relaxed text-muted">
+            <span aria-hidden className="relative mt-1.5 flex h-1.5 w-1.5 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink opacity-60" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-ink" />
+            </span>
             {profile.availability}
           </p>
 
@@ -376,7 +396,10 @@ function Contact() {
   return (
     <Section id="contact" title="Work with me">
       <div className="grid gap-10 md:grid-cols-[1fr_260px] md:items-start md:gap-16">
-        <div>
+        {/* min-w-0 because a grid item's default min-width is auto: the email is one
+            unbreakable token, so the 1fr column was refusing to shrink below its
+            min-content width and shoving the portrait off-screen between 768 and 900px. */}
+        <div className="min-w-0">
           {/* Same structured-data habit as the rest of the page, closing the way it opened. */}
           <dl className="mb-10 flex flex-wrap gap-x-10 gap-y-3 border-t border-line pt-6 font-mono text-xs text-muted">
             <div className="flex gap-2">
@@ -394,7 +417,7 @@ function Contact() {
           </p>
           <a
             href={`mailto:${profile.email}`}
-            className="mt-12 inline-block font-display text-3xl tracking-[-0.01em] hover:underline md:text-5xl"
+            className="mt-12 inline-block break-all font-display text-[clamp(1.5rem,4vw,3rem)] tracking-[-0.01em] hover:underline"
           >
             {profile.email}
           </a>
