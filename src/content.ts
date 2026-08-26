@@ -19,7 +19,7 @@ export const profile = {
 
 export const links = [
   { label: "GitHub", href: "https://github.com/kuntalashivasairahul" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/shiva-sai-rahul-kuntala-8656a6295/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/shivasairahulkuntala/" },
   { label: "Hugging Face", href: "https://huggingface.co/rahulkuntala" },
   { label: "Kaggle", href: "https://www.kaggle.com/kuntalashivasairahul" },
   { label: "Email", href: `mailto:${profile.email}` },
