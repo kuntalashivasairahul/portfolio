@@ -70,8 +70,10 @@ export const projects = [
     ],
     demoUrl: "", // TODO: live site, once it ships
     repoUrl: "", // TODO
-    image: "", // TODO: screen recording of a real query returning an answer + inline figure
-    mediaCaption: "Demo capture: a query returning a sourced answer",
+    /* The product's own landing page. A frame showing a real answer with its citations
+       would argue the +40% claim harder, so swap this if you capture one. */
+    image: "/harrisongpt.png",
+    mediaCaption: "The HarrisonGPT landing page, listing the five retrieval stages",
   },
   {
     id: "multi-agent-qa",
