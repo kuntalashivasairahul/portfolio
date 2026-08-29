@@ -117,7 +117,7 @@ export const experience = [
 ];
 
 export const skills = [
-  { group: "Languages", items: ["Python", "Java", "C++", "SQL"] },
+  { group: "Languages", items: ["Python", "Java", "SQL"] },
   {
     group: "AI / ML",
     items: [
