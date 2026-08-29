@@ -53,6 +53,7 @@ export const projects = [
     id: "harrisongpt",
     name: "HarrisonGPT",
     year: "2025",
+    status: "",
     blurb:
       "Medical QA over Harrison's Principles of Internal Medicine, using hybrid retrieval " +
       "that fuses semantic and keyword search, then audits its own answers.",
@@ -76,6 +77,8 @@ export const projects = [
     id: "multi-agent-qa",
     name: "Multi-Agent QA System",
     year: "2025",
+    // Shown as a badge. Saying so beats letting an empty metrics list imply it stalled.
+    status: "In progress",
     blurb:
       "Three agents: Retrieval, Reasoning, and a Judge. The Judge scores answer quality " +
       "and sends the query back for retrieval when confidence drops below threshold.",

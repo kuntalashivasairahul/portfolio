@@ -20,17 +20,33 @@ function Section({
   id,
   title,
   band,
+  action,
   children,
 }: {
   id: string;
   title: string;
   band?: boolean;
+  action?: { label: string; href: string };
   children: React.ReactNode;
 }) {
   return (
     <section id={id} className={band ? "bg-band" : "bg-ground"}>
       <div className="mx-auto max-w-6xl 2xl:max-w-7xl px-6 py-24 md:px-10 md:py-32">
-        <h2 className="mb-14 font-display text-3xl tracking-[-0.01em] md:text-4xl">{title}</h2>
+        {/* A header row, not a bare heading: the rule gives every section a top edge,
+            and the right slot is where a section's one utility link belongs instead of
+            trailing loose underneath the content. */}
+        <div className="mb-14 flex items-baseline justify-between gap-6 border-b border-line pb-5">
+          <h2 className="font-display text-3xl tracking-[-0.01em] md:text-4xl">{title}</h2>
+          {action && (
+            <a
+              href={action.href}
+              {...external(action.href)}
+              className="shrink-0 text-sm text-muted transition-colors hover:text-ink"
+            >
+              {action.label}
+            </a>
+          )}
+        </div>
         {children}
       </div>
     </section>
@@ -208,7 +224,14 @@ function Work() {
             <div>
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-display text-2xl tracking-[-0.01em]">{project.name}</h3>
-                <span className="tnum font-mono text-xs text-muted">{project.year}</span>
+                <div className="flex shrink-0 items-baseline gap-3">
+                  {project.status && (
+                    <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-muted">
+                      {project.status}
+                    </span>
+                  )}
+                  <span className="tnum font-mono text-xs text-muted">{project.year}</span>
+                </div>
               </div>
               <p className="mt-3 text-base leading-relaxed text-muted">{project.blurb}</p>
 
@@ -324,15 +347,24 @@ function Skills() {
 
 function Competitive() {
   return (
-    <Section id="competitive" title="Competitive programming">
-      <Results rows={competitive.rows} />
-      <a
-        href={competitive.href}
-        {...external(competitive.href)}
-        className="mt-8 inline-block text-sm text-muted hover:text-ink hover:underline"
-      >
-        View profiles
-      </a>
+    <Section
+      id="competitive"
+      title="Competitive programming"
+      action={{ label: "View profiles", href: competitive.href }}
+    >
+      {/* Given display size rather than the hairline rows the project metrics use.
+          Two figures in that component read as a stub of a longer table; at this size
+          they read as the point of the section. */}
+      <dl className="grid gap-10 sm:grid-cols-2 sm:gap-16">
+        {competitive.rows.map((row) => (
+          <div key={row.label}>
+            <dt className="tnum font-display text-5xl tracking-[-0.01em] md:text-6xl">
+              {row.value}
+            </dt>
+            <dd className="mt-3 max-w-[32ch] text-sm leading-relaxed text-muted">{row.label}</dd>
+          </div>
+        ))}
+      </dl>
     </Section>
   );
 }
