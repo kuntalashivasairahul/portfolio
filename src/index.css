@@ -29,7 +29,9 @@ body {
   background: var(--color-ground);
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-weight: 300;
+  /* 300 on a near-black ground reads washed out: light weights lose apparent
+     contrast on dark far faster than they do on white. */
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   caret-color: var(--color-ink);
 }
