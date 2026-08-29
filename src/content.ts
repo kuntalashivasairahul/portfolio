@@ -92,7 +92,10 @@ export const projects = [
     ],
     demoUrl: "", // TODO
     repoUrl: "", // TODO
-    image: "", // TODO: the LangGraph node graph, or a Judge retry in progress
+    /* Architecture, not a UI: this one has no frontend, and the conditional loop back
+       from the Judge is the part worth seeing. Regenerate from the real graph with
+       graph.get_graph().draw_mermaid_png() once the system runs end to end. */
+    image: "/agent-graph.png",
     mediaCaption: "The agent graph, with a Judge retry in flight",
   },
 ];
