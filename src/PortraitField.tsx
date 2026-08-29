@@ -11,7 +11,7 @@ import { useEffect, useRef } from "react";
 const SAMPLE_WIDTH = 640; // resolution the photograph is read at
 const MAX_POINTS = 70000;
 const ASSEMBLE_MS = 1700;
-const DPR_CAP = 1.75;
+const DPR_CAP = 2; // 1.75 rendered below native resolution on standard retina screens, reading as soft
 const LEAN_PX = 16; // how far the nearest points travel with the cursor
 const LEAN_EASE = 0.055; // lower is heavier; the field should lag the cursor, not track it
 
@@ -170,7 +170,7 @@ export default function PortraitField({
       const originY = (height - boxH) / 2;
 
       pixels.fill(0);
-      const t = now * 0.00045;
+      const t = now * 0.0003;
       const alphaIn = (0.25 + 0.75 * easeOut(progress)) * (1 - dissolve);
 
       for (let i = 0; i < points.length; i++) {
@@ -178,8 +178,11 @@ export default function PortraitField({
         /* Parallax scales with depth, so the near points slide further than the far ones
            and the field reads as a slab of space rather than a flat sheet. */
         const depth = 0.35 + p.z;
-        const driftX = Math.sin(t + p.phase) * (0.9 + p.z * 2.2) * e + leanX * depth * LEAN_PX;
-        const driftY = Math.cos(t * 0.85 + p.phase) * (0.7 + p.z * 1.8) * e + leanY * depth * LEAN_PX * 0.6;
+        // Idle wobble amplitude cut roughly in half — at the old scale every point was in
+        // constant motion, which read as blur rather than life. Cursor parallax (leanX/leanY)
+        // is untouched, so the field still tracks the mouse.
+        const driftX = Math.sin(t + p.phase) * (0.35 + p.z * 0.9) * e + leanX * depth * LEAN_PX;
+        const driftY = Math.cos(t * 0.85 + p.phase) * (0.3 + p.z * 0.7) * e + leanY * depth * LEAN_PX * 0.6;
         const nx = p.ax + (p.hx - p.ax) * e;
         const ny = p.ay + (p.hy - p.ay) * e;
         const x = (originX + nx * boxW + driftX) | 0;

@@ -28,7 +28,7 @@ function Section({
 }) {
   return (
     <section id={id} className={band ? "bg-band" : "bg-ground"}>
-      <div className="mx-auto max-w-5xl px-6 py-24 md:px-10 md:py-32">
+      <div className="mx-auto max-w-6xl 2xl:max-w-7xl px-6 py-24 md:px-10 md:py-32">
         <h2 className="mb-14 font-display text-3xl tracking-[-0.01em] md:text-4xl">{title}</h2>
         {children}
       </div>
@@ -74,7 +74,7 @@ function Media({ src, caption }: { src: string; caption: string }) {
 function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-ground/85 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 md:px-10">
+      <div className="mx-auto flex max-w-6xl 2xl:max-w-7xl items-center justify-between px-6 py-4 md:px-10">
         <a href="#top" className="text-sm font-medium tracking-tight">
           {profile.name}
         </a>
@@ -105,7 +105,7 @@ function Header() {
 function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-5xl gap-x-12 gap-y-14 px-6 pb-28 pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-10 lg:pb-36 lg:pt-28">
+      <div className="mx-auto grid max-w-6xl 2xl:max-w-7xl gap-x-12 gap-y-14 px-6 pb-28 pt-16 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:px-10 lg:pb-36 lg:pt-28">
         {/* Two columns only once there is room for two. Between the phone and 1024px
             the text column was shrinking while the headline kept its desktop size, so
             the sentence broke into two-word lines beside a half-empty portrait. Below
@@ -114,7 +114,7 @@ function Hero() {
         <PortraitField
           src={profile.portrait}
           alt={`Portrait of ${profile.name}`}
-          className="pointer-events-none order-first mx-auto h-72 w-full max-w-md sm:h-80 lg:order-last lg:h-auto lg:max-w-none lg:aspect-[1024/820]"
+          className="pointer-events-none order-first mx-auto aspect-[1024/820] w-full max-w-[clamp(20rem,80vw,30rem)] lg:order-last lg:max-w-none"
         />
 
         <div>
@@ -134,7 +134,7 @@ function Hero() {
             {profile.headline}
           </h1>
 
-          <p className="mt-8 max-w-[52ch] leading-[1.75] text-muted">{profile.summary}</p>
+          <p className="mt-8 max-w-[52ch] text-base leading-[1.75] text-muted">{profile.summary}</p>
 
           {/* The one line a recruiter scans for, so it gets a live dot and a box
               rather than sitting as a third grey paragraph. */}
@@ -226,7 +226,7 @@ function Work() {
                 <h3 className="font-display text-2xl tracking-[-0.01em]">{project.name}</h3>
                 <span className="tnum font-mono text-xs text-muted">{project.year}</span>
               </div>
-              <p className="mt-3 leading-relaxed text-muted">{project.blurb}</p>
+              <p className="mt-3 text-base leading-relaxed text-muted">{project.blurb}</p>
 
               {project.metrics.length > 0 && (
                 <div className="mt-7">
@@ -411,7 +411,7 @@ function Contact() {
               <dd className="text-ink">{profile.location}</dd>
             </div>
           </dl>
-          <p className="max-w-[52ch] leading-[1.75] text-muted">
+          <p className="max-w-[52ch] text-base leading-[1.75] text-muted">
             {profile.availability} I&rsquo;m after AI/ML or software engineering roles, and email
             reaches me fastest.
           </p>
@@ -452,7 +452,7 @@ export default function App() {
         <Contact />
       </main>
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-10 md:px-10">
+        <div className="mx-auto flex max-w-6xl 2xl:max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-10 md:px-10">
           <p className="tnum font-mono text-xs text-muted">© 2026 {profile.name}</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {links.map((link) => (

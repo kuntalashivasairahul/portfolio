@@ -10,6 +10,13 @@
   --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Nudged up from Tailwind's defaults (12/14/16px) — nav, body copy, and labels
+     read a size too small next to the display headline. The headline is sized
+     from literal rem values, not these tokens, so it's untouched. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
 }
 
 html {
